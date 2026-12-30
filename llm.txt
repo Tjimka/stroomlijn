@@ -17,7 +17,6 @@ STROOMLIJN begint bij mensen en processen. Het aanbod bestaat uit AI-advies, pro
 - [platform](https://stroomlijn.nu/platform/)
 - [terms-and-conditions](https://stroomlijn.nu/terms-and-conditions/)
 - [werk-verbeteren](https://stroomlijn.nu/werk-verbeteren/)
-- [processcan](https://stroomlijn.nu/processcan/)
 - [aanpak](https://stroomlijn.nu/aanpak/)
 - [verantwoord-ai](https://stroomlijn.nu/verantwoord-ai/)
 - [aanbod](https://stroomlijn.nu/aanbod/)
