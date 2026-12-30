@@ -180,3 +180,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:hidden}
 .legacy-about .hero .ot-note strong{font-size:18px}
 }
 @media(max-width:480px){.legacy-about .hero .ot-note{bottom:34px;width:200px}.legacy-about .hero .ot-stream{opacity:.85}}
+.card-more{display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:4px}
