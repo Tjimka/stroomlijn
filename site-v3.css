@@ -180,4 +180,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:hidden}
 .legacy-about .hero .ot-note strong{font-size:18px}
 }
 @media(max-width:480px){.legacy-about .hero .ot-note{bottom:34px;width:200px}.legacy-about .hero .ot-stream{opacity:.85}}
+
+/* Hoofdknop in het mobiele menu, als de headerknop verborgen is. */
+.navlinks .menu-cta{display:none}
+@media(max-width:480px){.navlinks.open .menu-cta{display:inline-flex;width:fit-content;max-width:100%;white-space:normal}}
+
+/* Ruimte tussen prijs en knop in de AI Kansensessie-kaart, en leesbare gratis link op donkere slotsecties. */
+.content-cards article > .btn{margin-top:20px}
+.next-step-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.next-step .next-step-free,.next-step .text-link{color:var(--cream);border-bottom-color:#9cb1be}
+.legacy-about .ctaband .next-step-cta{align-items:flex-start}
+.legacy-about .ctaband .next-step-free{margin:0}
 .card-more{display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:4px}
