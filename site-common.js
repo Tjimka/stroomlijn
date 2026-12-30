@@ -1,6 +1,131 @@
 (()=>{
 const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
-if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));}
+if(menu&&nav){
+ const header=document.querySelector('header');
+ const bar=document.querySelector('header .nav');
+ const headerCta=bar&&bar.querySelector(':scope > a.btn');
+ const desktop=matchMedia('(min-width:1151px)');
+ let lockedY=0,lockPad='',backdrop=null;
+ function ensureBackdrop(){
+  if(backdrop)return backdrop;
+  backdrop=document.createElement('button');
+  backdrop.type='button';
+  backdrop.className='menu-backdrop';
+  backdrop.setAttribute('aria-label','Menu sluiten');
+  backdrop.setAttribute('tabindex','-1');
+  backdrop.hidden=true;
+  backdrop.addEventListener('click',()=>closeMenu(true));
+  document.body.appendChild(backdrop);
+  return backdrop;
+ }
+ if(!menu.getAttribute('type'))menu.setAttribute('type','button');
+ if(!menu.getAttribute('aria-controls')&&nav.id)menu.setAttribute('aria-controls',nav.id);
+ function compact(){return getComputedStyle(menu).display!=='none'}
+ function setMenuName(open){menu.setAttribute('aria-label',open?'Menu sluiten':'Menu openen')}
+ function syncInert(){
+  const hide=compact()&&menu.getAttribute('aria-expanded')!=='true';
+  if(hide)nav.setAttribute('inert','');else nav.removeAttribute('inert');
+ }
+ function lockScroll(on){
+  const root=document.documentElement,body=document.body;
+  if(on){
+   lockedY=window.scrollY||root.scrollTop||0;
+   lockPad=body.style.paddingRight;
+   const gap=window.innerWidth-root.clientWidth;
+   root.classList.add('menu-open');body.classList.add('menu-open');
+   body.style.position='fixed';body.style.top='-'+lockedY+'px';body.style.left='0';body.style.right='0';body.style.width='100%';
+   if(gap>0)body.style.paddingRight=gap+'px';
+  }else if(body.classList.contains('menu-open')){
+   root.classList.remove('menu-open');body.classList.remove('menu-open');
+   body.style.position='';body.style.top='';body.style.left='';body.style.right='';body.style.width='';body.style.paddingRight=lockPad;
+   window.scrollTo(0,lockedY);
+  }
+ }
+ function setHeaderHeight(){
+  if(!header)return;
+  document.documentElement.style.setProperty('--header-h',Math.ceil(header.getBoundingClientRect().height)+'px');
+ }
+ function ensureMenuCta(){
+  if(!headerCta)return null;
+  let clone=nav.querySelector('.menu-cta');
+  if(!clone){clone=headerCta.cloneNode(true);clone.classList.add('menu-cta');nav.appendChild(clone)}
+  return clone;
+ }
+ function ctaFits(){
+  if(!headerCta||!bar||!compact())return true;
+  const ctaWasHidden=headerCta.classList.contains('is-away');
+  headerCta.classList.remove('is-away');
+  header&&header.classList.remove('cta-in-menu');
+  const prev=headerCta.style.display;
+  headerCta.style.display='inline-flex';
+  const prevWhite=headerCta.style.whiteSpace,prevMax=headerCta.style.maxWidth,prevShrink=headerCta.style.flexShrink;
+  headerCta.style.whiteSpace='nowrap';headerCta.style.maxWidth='none';headerCta.style.flexShrink='0';
+  const cs=getComputedStyle(bar);
+  const gap=parseFloat(cs.columnGap||cs.gap)||0;
+  const brand=bar.querySelector('.brand');
+  const brandW=brand?brand.getBoundingClientRect().width:0;
+  const need=brandW+headerCta.getBoundingClientRect().width+menu.getBoundingClientRect().width+gap*2;
+  const fits=need<=bar.clientWidth+0.5;
+  headerCta.style.whiteSpace=prevWhite;headerCta.style.maxWidth=prevMax;headerCta.style.flexShrink=prevShrink;
+  headerCta.style.display=prev;
+  if(ctaWasHidden)headerCta.classList.add('is-away');
+  return fits;
+ }
+ function placeCta(){
+  ensureMenuCta();
+  const inMenu=compact()&&headerCta&&!ctaFits();
+  if(header)header.classList.toggle('cta-in-menu',!!inMenu);
+  if(headerCta){
+   headerCta.classList.toggle('is-away',!!inMenu);
+   if(inMenu)headerCta.setAttribute('tabindex','-1');else headerCta.removeAttribute('tabindex');
+  }
+  const clone=nav.querySelector('.menu-cta');
+  if(clone){
+   if(inMenu)clone.removeAttribute('tabindex');
+   else clone.setAttribute('tabindex','-1');
+  }
+  setHeaderHeight();
+ }
+ function setOpen(open){
+  const next=!!open&&compact();
+  menu.setAttribute('aria-expanded',String(next));
+  nav.classList.toggle('open',next);
+  setMenuName(next);
+  syncInert();
+  lockScroll(next);
+  ensureBackdrop().hidden=!next;
+  placeCta();
+ }
+ function closeMenu(restoreFocus){
+  if(menu.getAttribute('aria-expanded')==='true')setOpen(false);
+  else{syncInert();lockScroll(false)}
+  if(backdrop)backdrop.hidden=true;
+  if(restoreFocus)menu.focus();
+ }
+ setMenuName(false);
+ menu.setAttribute('aria-expanded','false');
+ nav.classList.remove('open');
+ ensureMenuCta();
+ placeCta();
+ syncInert();
+ menu.addEventListener('click',()=>setOpen(menu.getAttribute('aria-expanded')!=='true'));
+ nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){e.preventDefault();closeMenu(true)}});
+ document.addEventListener('pointerdown',e=>{
+  if(menu.getAttribute('aria-expanded')!=='true')return;
+  if(header&&header.contains(e.target))return;
+  closeMenu(false);
+ });
+ function onViewportChange(){
+  if(!compact())closeMenu(false);
+  else if(menu.getAttribute('aria-expanded')==='true'){placeCta();setHeaderHeight()}
+  else{placeCta();syncInert()}
+ }
+ window.addEventListener('resize',onViewportChange);
+ window.addEventListener('orientationchange',()=>{closeMenu(false);placeCta()});
+ if(desktop.addEventListener)desktop.addEventListener('change',onViewportChange);else desktop.addListener(onViewportChange);
+ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(menu.getAttribute('aria-expanded')==='true')setHeaderHeight()});
+}
 const path=location.pathname;document.querySelectorAll('.navlinks a').forEach(a=>{if(a.getAttribute('href')===path)a.setAttribute('aria-current','page')});
 document.querySelectorAll('.logo-section').forEach(section=>{
  const track=section.querySelector('.logo-track'),pause=section.querySelector('[data-pause]');let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false,focus=false,last=0,accum=0;
