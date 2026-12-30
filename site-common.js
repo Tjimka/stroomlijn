@@ -1,6 +1,6 @@
 (()=>{
 const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
-if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));}
+if(menu&&nav){const headerCta=document.querySelector('.nav > a.btn[data-cta="ai-kansensessie"]');if(headerCta&&!nav.querySelector('.menu-cta')){const clone=headerCta.cloneNode(true);clone.classList.add('menu-cta');nav.appendChild(clone)}menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));}
 const path=location.pathname;document.querySelectorAll('.navlinks a').forEach(a=>{if(a.getAttribute('href')===path)a.setAttribute('aria-current','page')});
 document.querySelectorAll('.logo-section').forEach(section=>{
  const track=section.querySelector('.logo-track'),pause=section.querySelector('[data-pause]');let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false,focus=false,last=0,accum=0;
