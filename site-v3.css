@@ -212,6 +212,8 @@ header.cta-in-menu .nav>.btn,
  .brand img{width:min(148px,44vw)}
  .menu{padding:8px 10px}
 }
+.menu-backdrop{display:none}
+body.menu-open .menu-backdrop{display:block;position:fixed;inset:0;z-index:25;border:0;padding:0;margin:0;background:transparent;cursor:pointer}
 html.menu-open,body.menu-open{overflow:hidden;overscroll-behavior:none}
 body.menu-open{touch-action:none}
 body.menu-open .navlinks{touch-action:pan-y}

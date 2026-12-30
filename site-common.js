@@ -5,7 +5,19 @@ if(menu&&nav){
  const bar=document.querySelector('header .nav');
  const headerCta=bar&&bar.querySelector(':scope > a.btn');
  const desktop=matchMedia('(min-width:1151px)');
- let lockedY=0,lockPad='';
+ let lockedY=0,lockPad='',backdrop=null;
+ function ensureBackdrop(){
+  if(backdrop)return backdrop;
+  backdrop=document.createElement('button');
+  backdrop.type='button';
+  backdrop.className='menu-backdrop';
+  backdrop.setAttribute('aria-label','Menu sluiten');
+  backdrop.setAttribute('tabindex','-1');
+  backdrop.hidden=true;
+  backdrop.addEventListener('click',()=>closeMenu(true));
+  document.body.appendChild(backdrop);
+  return backdrop;
+ }
  if(!menu.getAttribute('type'))menu.setAttribute('type','button');
  if(!menu.getAttribute('aria-controls')&&nav.id)menu.setAttribute('aria-controls',nav.id);
  function compact(){return getComputedStyle(menu).display!=='none'}
@@ -81,11 +93,13 @@ if(menu&&nav){
   setMenuName(next);
   syncInert();
   lockScroll(next);
+  ensureBackdrop().hidden=!next;
   placeCta();
  }
  function closeMenu(restoreFocus){
   if(menu.getAttribute('aria-expanded')==='true')setOpen(false);
   else{syncInert();lockScroll(false)}
+  if(backdrop)backdrop.hidden=true;
   if(restoreFocus)menu.focus();
  }
  setMenuName(false);
