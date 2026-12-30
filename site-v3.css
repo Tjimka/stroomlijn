@@ -191,3 +191,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:hidden}
 .next-step .next-step-free,.next-step .text-link{color:var(--cream);border-bottom-color:#9cb1be}
 .legacy-about .ctaband .next-step-cta{align-items:flex-start}
 .legacy-about .ctaband .next-step-free{margin:0}
+.card-more{display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:4px}
