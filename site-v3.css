@@ -192,3 +192,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:hidden}
 .legacy-about .ctaband .next-step-cta{align-items:flex-start}
 .legacy-about .ctaband .next-step-free{margin:0}
 .card-more{display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:4px}
+.content-cards .card-free-note{margin-top:12px;font-size:13.44px;line-height:1.6;color:var(--muted)}
+.content-cards article{min-width:0}
+.content-cards article > .btn{min-width:0;max-width:100%}
+@media(max-width:360px){.content-cards article > .btn{gap:8px;padding-inline:12px}}
