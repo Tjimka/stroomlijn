@@ -3,6 +3,9 @@
 
 STROOMLIJN begint bij mensen en processen. Het aanbod bestaat uit AI-advies, procesverbetering, training en begeleiding en het bouwen van eigen AI-toepassingen. Praktijkvoorbeelden zijn Flevo Trade Service, Wiertsema & Partners en Filter Service Heerenveen. Er worden geen algemene besparingen gegarandeerd.
 
+## Websites
+STROOMLIJN bouwt ook websites. Een voorbeeld is [RIB Rentals](https://www.ribrentals.com/nl/), een website in het Nederlands, Engels en Duits voor de verhuur van RIB's en werkboten vanuit Urk. De website is gebouwd met App STROOMLIJN en bevat een pagina per boot, een vergelijking van de vloot en een aanvraagformulier. Zie ook https://stroomlijn.nu/cases/#rib-rentals.
+
 ## Pagina’s
 - [Home](https://stroomlijn.nu/)
 - [training](https://stroomlijn.nu/training/)
