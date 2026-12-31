@@ -243,3 +243,5 @@ body.menu-open .cookie-banner{visibility:hidden;pointer-events:none}
  .legacy-about .verhaal-foto{transform:none!important;max-width:calc(100% - 16px)!important}
  .legacy-about .hero .hero-photo{width:100%;max-width:100%;margin-left:0;margin-right:0}
 }
+
+.logo-section[aria-label="Eerder gewerkt met"] .logo-slide img[alt="RIB Rentals"]{max-width:100%}
